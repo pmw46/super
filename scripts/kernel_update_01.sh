@@ -1,0 +1,39 @@
+#!/bin/bash
+
+# 프롬프트 및 대화형 팝업 창 차단
+export DEBIAN_FRONTEND=noninteractive
+
+TARGET_VER="6.8.0-138-generic"
+CURRENT_VER=$(uname -r)
+
+# 대상 커널 설치
+apt update
+apt install -y \
+  linux-image-${TARGET_VER} \
+  linux-headers-${TARGET_VER} \
+  linux-modules-${TARGET_VER} \
+  linux-modules-extra-${TARGET_VER}
+
+# 커널 자동 업데이트 방지 (hold)
+apt-mark hold \
+  linux-image-${TARGET_VER} \
+  linux-headers-${TARGET_VER} \
+  linux-modules-${TARGET_VER} \
+  linux-modules-extra-${TARGET_VER}
+
+# GRUB 설정 변경
+sed -i '/^GRUB_SAVEDEFAULT=/d' /etc/default/grub
+sed -i 's/^GRUB_DEFAULT=.*/GRUB_DEFAULT=saved\nGRUB_SAVEDEFAULT=true/' /etc/default/grub
+
+# GRUB 설정 갱신
+update-grub
+
+# GRUB 엔트리 존재 확인
+ENTRY="Ubuntu, with Linux ${TARGET_VER}"
+if ! grep -q "menuentry '${ENTRY}'" /boot/grub/grub.cfg; then
+  echo "[ERROR] GRUB 엔트리를 찾을 수 없습니다 : ${ENTRY}" >&2
+  exit 1
+fi
+
+# ${TARGET_VER} 커널로 부팅 고정
+grub-set-default "Advanced options for Ubuntu>Ubuntu, with Linux ${TARGET_VER}"
