@@ -3,6 +3,7 @@
 # 프롬프트 및 대화형 팝업 창 차단
 export DEBIAN_FRONTEND=noninteractive
 
+# 버전 설정
 TARGET_VER="6.8.0-138-generic"
 CURRENT_VER=$(uname -r)
 
