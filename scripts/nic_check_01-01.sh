@@ -1,6 +1,6 @@
 #!/bin/bash
 
-YELLOW='\033[1;33m'
+ORANGE='\033[1;38;5;208m'
 NC='\033[0m'
 
 echo ""
@@ -24,10 +24,10 @@ for nic in $(ls /sys/class/net/ | grep -v lo); do
     fi
     echo "Device               : $device_name"
 
-    # Firmware 정보 추출 (버전 값만 노란색 출력)
+    # Firmware 정보 추출 (버전 값만 주황색 출력)
     firmware_ver=$(ethtool -i "$nic" 2>/dev/null | awk -F: '/firmware-version/ {sub(/^[ \t]+/, "", $2); print $2}')
     [ -z "$firmware_ver" ] && firmware_ver="N/A"
-    echo -e "Firmware             : ${YELLOW}${firmware_ver}${NC}"
+    echo -e "Firmware             : ${ORANGE}${firmware_ver}${NC}"
 
     echo "=========================================================="
 done
