@@ -1,9 +1,9 @@
 #!/bin/bash
 
-BASE_DIR="/root/rbln/NIC_Firm_Update"
+BASE_DIR="/test/NIC_Firm_Update"
 NICCLI_DIR="$BASE_DIR/niccli"
 NICCLI_BIN="./niccli"
-FIRM_DIR="$BASE_DIR/NIC_Firm"
+FIRM_DIR="$BASE_DIR/NIC_Firm/25G,100G,400G_239.1.170.0"
 
 # Broadcom 커널 모듈(bnxt_en) 로드
 if ! lsmod | grep -q bnxt_en; then
