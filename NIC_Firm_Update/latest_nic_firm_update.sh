@@ -1,6 +1,6 @@
 #!/bin/bash
 
-BASE_DIR="/test/NIC_Firm_Update"
+BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 NICCLI_DIR="$BASE_DIR/niccli"
 NICCLI_BIN="./niccli"
 FIRM_DIR="$BASE_DIR/NIC_Firm/25G,100G,400G_239.1.170.0"
