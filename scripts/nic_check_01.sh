@@ -13,6 +13,9 @@
 # Link Speed
 # IP Addr
 
+ORANGE='\033[1;38;5;208m'
+NC='\033[0m'
+
 echo ""
 echo "=========================================================="
 
@@ -61,8 +64,14 @@ for nic in $(ls /sys/class/net/ | grep -v lo); do
 
     # driver / firmware
     ethtool -i $nic 2>/dev/null | awk -F: '
-        /driver/ {print "Driver               :" $2}
-        /firmware-version/ {print "Firmware             :" $2}
+        /driver/ {
+            sub(/^[ \t]+/, "", $2)
+            print "Driver               : " $2
+        }
+        /firmware-version/ {
+            sub(/^[ \t]+/, "", $2)
+            printf "Firmware             : \033[1;38;5;208m%s\033[0m\n", $2
+        }
     '
 
     # Supported Speeds (중복 제거 및 정렬하여 한 줄로 출력)
