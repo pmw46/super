@@ -5,7 +5,6 @@ export DEBIAN_FRONTEND=noninteractive
 
 # 버전 설정
 TARGET_VER="6.8.0-138-generic"
-CURRENT_VER=$(uname -r)
 
 # 대상 커널 설치
 apt update
