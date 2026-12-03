@@ -858,9 +858,9 @@ echo
 echo
 sleep 1
 
-echo "# Rebellions GRUB 설정"
-sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="transparent_hugepage=madvise pcie_aspm=force pci=pcie_bus_perf pci=bfsort"/' /etc/default/grub
-echo
+#echo "# Rebellions GRUB 설정"
+#sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="transparent_hugepage=madvise pcie_aspm=force pci=pcie_bus_perf pci=bfsort"/' /etc/default/grub
+#echo
 
 changed_line=$(grep '^GRUB_CMDLINE_LINUX_DEFAULT=' /etc/default/grub)
 if echo "$changed_line" | grep -q 'transparent_hugepage=madvise'; then
